@@ -13,8 +13,15 @@ byte address[][6] = {"1Node", "2Node", "3Node", "4Node", "5Node", "6Node"}; //в
 
 enum Type
 {
-  HOME = 1,   // Идентификатор радиопередатчика находящегося в доме
-  OUTDOOR = 2,// идентификатор радиопередатчика находящегося на улице
+  ID,
+  TEMPERATURE,
+  HUMIDITY,
+  PRESSURE,
+  PERCENT,
+  ADCFL,
+  VA0,
+  VBAT,
+  
 };
 
 float tx_data[8];
@@ -43,12 +50,9 @@ void setup()
 
 void loop() 
 {
-
-
-  
-  while (radio.available()) // слушаем эфир со всех труб
+   while (radio.available()) // слушаем эфир со всех труб
    {        
-    radio.read(tx_data, sizeof(tx_data));  // чиатем входящий сигнал
+    radio.read(&tx_data, sizeof(tx_data));  // чиатем входящий сигнал
    }
     Serial.print("Recieved: ");
     Serial.println();
@@ -83,11 +87,9 @@ void loop()
     Serial.print("Процент заряда батареи ");
     Serial.println(tx_data[4]);
 
-    Serial.println(sizeof(tx_data));
-
     Serial.println();
 
-    delay(3000);
+    delay(8000);
   
 }
 
